@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K Dreams | 満月祭 -和魂躍彩 編-</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050508;
+    --deep: #0a0a12;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --silver: #a8b4c0;
+    --white: #f0ece4;
+    --red: #8b1a1a;
+    --moon: #f5e6c8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Shippori Mincho', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.4;
+  }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 20px;
+  }
+
+  .moon-bg {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(245,230,200,0.12) 0%, rgba(245,230,200,0.04) 40%, transparent 70%);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -55%);
+    animation: moonpulse 6s ease-in-out infinite;
+  }
+
+  .moon-circle {
+    position: absolute;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle at 35% 35%, var(--moon), #d4b896);
+    border-radius: 50%;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -160%);
+    box-shadow: 0 0 60px rgba(245,230,200,0.3), 0 0 120px rgba(245,230,200,0.1);
+    animation: moonpulse 6s ease-in-out infinite;
+  }
+
+  @keyframes moonpulse {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 1; box-shadow: 0 0 80px rgba(245,230,200,0.5), 0 0 160px rgba(245,230,200,0.15); }
+  }
+
+  /* Decorative lines */
+  .deco-line {
+    position: absolute;
+    background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    width: 1px;
+    opacity: 0.3;
+  }
+  .deco-line-1 { height: 100vh; top: 0; left: 15%; animation: linefade 4s ease-in-out infinite; }
+  .deco-line-2 { height: 100vh; top: 0; right: 15%; animation: linefade 4s ease-in-out infinite 2s; }
+
+  @keyframes linefade {
+    0%, 100% { opacity: 0.15; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero-kana {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(11px, 1.5vw, 14px);
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeup 1s ease forwards 0.5s;
+  }
+
+  .hero-title {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    opacity: 0;
+    animation: fadeup 1s ease forwards 0.8s;
+  }
+
+  .hero-title .kdreams {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-size: clamp(18px, 3vw, 28px);
+    letter-spacing: 0.4em;
+    color: var(--silver);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .hero-title .pipe {
+    color: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero-title .main {
+    font-size: clamp(42px, 9vw, 88px);
+    font-weight: 800;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 40%, #7a5c20 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: block;
+    letter-spacing: 0.15em;
+  }
+
+  .hero-title .sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(14px, 2.5vw, 22px);
+    letter-spacing: 0.3em;
+    color: var(--silver);
+    display: block;
+    margin-top: 12px;
+  }
+
+  .hero-date-block {
+    margin-top: 60px;
+    text-align: center;
+    opacity: 0;
+    animation: fadeup 1s ease forwards 1.2s;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-date-block .date-label {
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .hero-date-block .date {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+
+  .hero-date-block .time {
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    color: var(--silver);
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeup 1s ease forwards 2s;
+  }
+  .scroll-hint span {
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrolldown 2s ease-in-out infinite;
+  }
+  @keyframes scrolldown {
+    0% { transform: scaleY(0); transform-origin: top; opacity: 1; }
+    50% { transform: scaleY(1); opacity: 1; }
+    100% { transform: scaleY(1); transform-origin: bottom; opacity: 0; }
+  }
+
+  @keyframes fadeup {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Divider */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 auto 60px;
+    max-width: 600px;
+    padding: 0 40px;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); }
+  .divider-mark { color: var(--gold); font-size: 18px; }
+
+  /* Sections */
+  section {
+    padding: 80px 20px;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(22px, 4vw, 36px);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 20px;
+  }
+
+  .section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 48px; height: 1px;
+    background: var(--gold);
+  }
+
+  /* Info grid */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .info-item {
+    padding: 28px 32px;
+    background: var(--deep);
+    transition: background 0.3s;
+  }
+  .info-item:hover { background: rgba(201,168,76,0.05); }
+
+  .info-item .label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .info-item .value {
+    font-size: clamp(14px, 2vw, 17px);
+    letter-spacing: 0.1em;
+    line-height: 1.6;
+  }
+
+  /* Prize sections */
+  .prize-block {
+    margin-bottom: 48px;
+  }
+
+  .prize-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .prize-tag {
+    background: var(--gold);
+    color: var(--black);
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    padding: 5px 14px;
+    font-weight: 600;
+  }
+
+  .prize-subtitle {
+    font-size: 18px;
+    letter-spacing: 0.2em;
+    color: var(--white);
+  }
+
+  .prize-list { list-style: none; }
+  .prize-list li {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    line-height: 1.7;
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    color: #ccc;
+  }
+  .prize-list li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 8px;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .rank-badge {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 12px;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.4);
+    padding: 2px 10px;
+    margin-bottom: 16px;
+    letter-spacing: 0.2em;
+  }
+
+  .listener-tier {
+    margin-bottom: 32px;
+    padding: 28px 32px;
+    border: 1px solid rgba(201,168,76,0.12);
+    background: rgba(201,168,76,0.03);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .listener-tier::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* Lucky draw */
+  .lucky-box {
+    padding: 40px;
+    border: 1px solid rgba(201,168,76,0.3);
+    text-align: center;
+    position: relative;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.05) 0%, transparent 70%);
+  }
+
+  .lucky-box .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .lucky-box .desc {
+    font-size: 15px;
+    letter-spacing: 0.15em;
+    color: var(--silver);
+    margin-top: 12px;
+    line-height: 1.8;
+  }
+
+  /* MVP section */
+  .mvp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 600px) { .mvp-grid { grid-template-columns: 1fr; } }
+
+  .mvp-card {
+    padding: 32px;
+    border: 1px solid rgba(201,168,76,0.15);
+    background: var(--deep);
+  }
+
+  .mvp-card .who {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .mvp-card .reward {
+    font-size: 15px;
+    letter-spacing: 0.1em;
+    line-height: 1.7;
+    color: #ccc;
+  }
+
+  /* Footer */
+  footer {
+    padding: 60px 20px 80px;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    position: relative;
+  }
+
+  footer .event-name {
+    font-size: clamp(20px, 4vw, 32px);
+    letter-spacing: 0.3em;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 12px;
+  }
+
+  footer .date-footer {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--silver);
+    letter-spacing: 0.3em;
+  }
+
+  footer .copyright {
+    margin-top: 40px;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* Fade-in on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="moon-bg"></div>
+  <div class="moon-circle"></div>
+  <div class="deco-line deco-line-1"></div>
+  <div class="deco-line deco-line-2"></div>
+
+  <p class="hero-kana">K Dreams presents</p>
+
+  <div class="hero-title">
+    <span class="kdreams">K Dreams <span class="pipe">|</span></span>
+    <span class="main">満月祭</span>
+    <span class="sub">— 和魂躍彩 編 —</span>
+  </div>
+
+  <div class="hero-date-block">
+    <p class="date-label">DATE</p>
+    <p class="date">2025.02.28</p>
+    <p class="time">15:30 — 21:00</p>
+  </div>
+
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</div>
+
+<!-- Basic Info -->
+<section>
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-mark">◈</div>
+    <div class="divider-line"></div>
+  </div>
+  <span class="section-label reveal">Event Details</span>
+  <h2 class="section-title reveal">開催概要</h2>
+  <div class="info-grid reveal">
+    <div class="info-item">
+      <p class="label">Date & Time</p>
+      <p class="value">2025年2月28日<br>15:30〜21:00</p>
+    </div>
+    <div class="info-item">
+      <p class="label">Members</p>
+      <p class="value">最大 10 名</p>
+    </div>
+    <div class="info-item">
+      <p class="label">Costume</p>
+      <p class="value">和魂</p>
+    </div>
+    <div class="info-item">
+      <p class="label">Hair & Make</p>
+      <p class="value">あり<br>12:00〜15:00</p>
+    </div>
+  </div>
+</section>
+
+<!-- Idol Prize -->
+<section>
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-mark">◈</div>
+    <div class="divider-line"></div>
+  </div>
+  <span class="section-label reveal">Awards</span>
+  <h2 class="section-title reveal">アイドルプライズ</h2>
+  <div class="prize-block reveal">
+    <p style="font-size:12px;letter-spacing:0.3em;color:var(--silver);margin-bottom:24px;">対象：上位3名</p>
+    <ul class="prize-list">
+      <li>
+        <span>渋谷ビジョン掲載<br><span style="color:var(--gold);font-size:13px;">1位が最も放映時間が長い</span></span>
+      </li>
+      <li>トロフィー（次回満月祭に返還）</li>
+      <li>表彰状（持ち帰り可能）</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Listener Prize -->
+<section>
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-mark">◈</div>
+    <div class="divider-line"></div>
+  </div>
+  <span class="section-label reveal">For Fans</span>
+  <h2 class="section-title reveal">リスナープライズ</h2>
+
+  <div class="listener-tier reveal">
+    <span class="rank-badge">各アイドル ファン貢献度 1位</span>
+    <ul class="prize-list">
+      <li>写真（通常印刷 ＋ サイン ＋ 日付 ＋ ファン名）</li>
+      <li>メッセージカード（手書きの感謝メッセージ）</li>
+      <li>チェキ（サイン ＋ 日付 ＋ フレーム封入 ＋ NFC音声録音）</li>
+    </ul>
+  </div>
+
+  <div class="listener-tier reveal">
+    <span class="rank-badge">各アイドル ファン貢献度 2位・3位</span>
+    <ul class="prize-list">
+      <li>写真（通常印刷 ＋ サイン ＋ 日付 ＋ ファン名）</li>
+      <li>メッセージカード（手書きの感謝メッセージ）</li>
+      <li>チェキ（サイン ＋ 日付 ＋ フレーム封入）</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Lucky Draw -->
+<section>
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-mark">◈</div>
+    <div class="divider-line"></div>
+  </div>
+  <span class="section-label reveal">Special</span>
+  <h2 class="section-title reveal">ラッキーファン抽選</h2>
+  <div class="lucky-box reveal">
+    <p class="num">10</p>
+    <p class="desc">名に<br>満月祭限定グループ集合写真<br><span style="font-size:13px;color:rgba(255,255,255,0.4);">Photoshop バッジ追加</span></p>
+  </div>
+</section>
+
+<!-- MVP -->
+<section>
+  <div class="divider reveal">
+    <div class="divider-line"></div>
+    <div class="divider-mark">◈</div>
+    <div class="divider-line"></div>
+  </div>
+  <span class="section-label reveal">Monthly</span>
+  <h2 class="section-title reveal">月間MVP企画</h2>
+  <div class="mvp-grid reveal">
+    <div class="mvp-card">
+      <p class="who">For Idols</p>
+      <p class="reward">MVP獲得回数に応じて<br>当日ポイント獲得抽選を実施</p>
+    </div>
+    <div class="mvp-card">
+      <p class="who">For Listeners</p>
+      <p class="reward">MVP獲得回数に応じて<br>アイドルの個人写真を抽選</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="moon-circle" style="position:relative;width:60px;height:60px;margin:0 auto 32px;transform:none;top:auto;left:auto;opacity:0.7;box-shadow:0 0 30px rgba(245,230,200,0.3);"></div>
+  <p class="event-name">満月祭 第二回</p>
+  <p class="date-footer">2025.02.28 / 和魂躍彩 編</p>
+  <p class="copyright">© K Dreams. All rights reserved.</p>
+</footer>
+
+<script>
+  // Cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 4 + 'px';
+    cursor.style.top = my - 4 + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx - 16 + 'px';
+    ring.style.top = ry - 16 + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
